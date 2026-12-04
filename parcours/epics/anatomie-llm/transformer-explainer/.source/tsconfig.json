@@ -1,5 +1,6 @@
 {
-	"extends": "./.svelte-kit/tsconfig.json",
+	"extends": "$app/tsconfig",
+	"include": ["src", "scripts", "*"],
 	"compilerOptions": {
 		"allowJs": true,
 		"checkJs": true,
@@ -13,9 +14,6 @@
 		"typeRoots": ["./node_modules/@types", "./src/types"]
 	},
 	"svelte.plugin.typescript.diagnostics.enable": false
-	// Path aliases are handled by https://kit.svelte.dev/docs/configuration#alias
-	// except $lib which is handled by https://kit.svelte.dev/docs/configuration#files
-	//
-	// If you want to overwrite includes/excludes, make sure to copy over the relevant includes/excludes
-	// from the referenced tsconfig.json - TypeScript does not merge them in
+	// SvelteKit 3 génère la configuration parente dans node_modules ($app/tsconfig)
+	// et attend que ce fichier déclare lui-même include/exclude.
 }
