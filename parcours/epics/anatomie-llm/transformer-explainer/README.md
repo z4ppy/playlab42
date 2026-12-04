@@ -125,7 +125,8 @@ node scripts/model-manifest.mjs /chemin/vers/model-v2
 Correctifs de compatibilité indispensables dans le fork : configuration
 SvelteKit passée au plugin `sveltekit(...)` de `vite.config.ts` (SvelteKit 3 ne
 lit plus `svelte.config.js`), `tsconfig.json` étendant `$app/tsconfig`, chemins
-statiques via `asset()`, points de rupture Tailwind `sm`/`xs` neutralisés par
+statiques via `asset()`, `page` lu depuis `$app/state` (SvelteKit 3 a retiré
+`$app/stores`), points de rupture Tailwind `sm`/`xs` neutralisés par
 une largeur jamais atteinte (lightningcss refuse la media query vide), chemins Sass absolus, casse Linux `Popovers/`, imports
 client-only du tokenizer pour ne pas lancer ONNX natif pendant le prerender.
 Le build supprime les appels de télémétrie et utilise un identifiant de version fixe.
