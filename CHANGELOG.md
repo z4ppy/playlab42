@@ -7,6 +7,11 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-04
+
+Version corrective : l'IA du Solitaire gagne davantage de donnes, et l'outillage
+(OpenSpec, Playwright) passe à jour.
+
 ### Changed
 - CLI OpenSpec épinglé passé de 1.14.0 à 1.16.0 (Node `>=22.12.0` pour le
   paquet npm) ; les six skills `openspec-*` sont régénérés selon la procédure
@@ -14,6 +19,8 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
   et « Hello Playlab42 » mis à jour : binaire autonome, `update --dry-run`,
   validation stricte durcie (scénarios WHEN/THEN, texte de delta non archivé)
   et liens figés sur le tag `v1.16.0`.
+- Playwright 1.65 (paquet npm et image Docker des tests e2e) et dépendances
+  de développement à jour.
 
 ### Fixed
 - Solitaire : l'IA (indice, « Regarder l'IA », fin automatique) pose enfin un
