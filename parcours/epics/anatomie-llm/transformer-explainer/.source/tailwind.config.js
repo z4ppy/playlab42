@@ -12,9 +12,12 @@ export default {
 
 	theme: {
 		extend: {
+			// Points de rupture sm/xs neutralisés par l'amont avec une valeur vide :
+			// la media query invalide était ignorée, mais lightningcss (Vite 8) la
+			// refuse. Une largeur jamais atteinte garde le même rendu.
 			screens: {
-				sm: '',
-				xs: ''
+				sm: '100000px',
+				xs: '100000px'
 			},
 			fontSize: {},
 			colors: {

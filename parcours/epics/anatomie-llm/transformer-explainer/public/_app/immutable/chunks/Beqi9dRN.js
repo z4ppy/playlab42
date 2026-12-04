@@ -1,4 +1,4 @@
-const e=({status:n,message:t})=>`<!doctype html>
+var e=({status:e,message:t})=>`<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
@@ -12,17 +12,8 @@ const e=({status:n,message:t})=>`<!doctype html>
 				background: var(--bg);
 				color: var(--fg);
 				font-family:
-					system-ui,
-					-apple-system,
-					BlinkMacSystemFont,
-					'Segoe UI',
-					Roboto,
-					Oxygen,
-					Ubuntu,
-					Cantarell,
-					'Open Sans',
-					'Helvetica Neue',
-					sans-serif;
+					system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu,
+					Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 				display: flex;
 				align-items: center;
 				justify-content: center;
@@ -71,7 +62,7 @@ const e=({status:n,message:t})=>`<!doctype html>
 	</head>
 	<body>
 		<div class="error">
-			<span class="status">`+n+`</span>
+			<span class="status">`+e+`</span>
 			<div class="message">
 				<h1>`+t+`</h1>
 			</div>

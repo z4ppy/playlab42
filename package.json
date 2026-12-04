@@ -1,6 +1,6 @@
 {
   "name": "playlab42",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Plateforme modulaire de jeux pour la formation assistée par IA",
   "type": "module",
   "scripts": {
@@ -98,16 +98,17 @@
     "js-yaml@3": {
       "argparse": "$argparse"
     },
-    "glob": "^14.0.4",
+    "glob": "^14.0.6",
     "eslint": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.8"
     },
     "@eslint/config-array": {
-      "minimatch": "^11.0.5"
+      "minimatch": "^11.0.8"
     },
     "test-exclude": {
-      "glob": "^14.0.4",
-      "minimatch": "^11.0.5"
-    }
+      "glob": "^14.0.6",
+      "minimatch": "^11.0.8"
+    },
+    "cross-spawn": "^7.1.2"
   }
 }

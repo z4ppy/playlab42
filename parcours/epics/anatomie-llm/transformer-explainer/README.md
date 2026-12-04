@@ -97,8 +97,9 @@ Alternative HTML, sans module de montage :
 Le lockfile du fork intègre les correctifs de sécurité des dépendances. Les
 overrides conservent les branches compatibles de `brace-expansion`, utilisent
 le même fork borné de `braces` que Playlab42 et mettent à jour `protobufjs`,
-`sharp` et le parseur PostCSS, et forcent `minimatch` 11 (outillage ESLint) et
-`cookie` 0.7 (SvelteKit). KaTeX suit la branche 0.18 corrigée. Le cours importe uniquement le tokenizer de
+`sharp` et le parseur PostCSS, et forcent `minimatch` 11 et `cross-spawn` 7.1
+(outillage). SvelteKit 3 (Vite 8, TypeScript 6) corrige les failles de la
+branche 2. KaTeX suit la branche 0.18 corrigée. Le cours importe uniquement le tokenizer de
 Transformers.js ; les poids et le runtime ONNX restent épinglés séparément.
 Après toute mise à jour, reconstruire `public/` et ses notices de licence,
 puis vérifier les tests dédiés et les tests navigateur du parcours.
@@ -121,8 +122,12 @@ la révision amont ; pour le régénérer après une mise à jour volontaire :
 node scripts/model-manifest.mjs /chemin/vers/model-v2
 ```
 
-Correctifs de compatibilité indispensables dans le fork : Vite 7.3.7 compatible
-avec le plugin Svelte 6, chemins Sass absolus, casse Linux `Popovers/`, imports
+Correctifs de compatibilité indispensables dans le fork : configuration
+SvelteKit passée au plugin `sveltekit(...)` de `vite.config.ts` (SvelteKit 3 ne
+lit plus `svelte.config.js`), `tsconfig.json` étendant `$app/tsconfig`, chemins
+statiques via `asset()`, `page` lu depuis `$app/state` (SvelteKit 3 a retiré
+`$app/stores`), points de rupture Tailwind `sm`/`xs` neutralisés par
+une largeur jamais atteinte (lightningcss refuse la media query vide), chemins Sass absolus, casse Linux `Popovers/`, imports
 client-only du tokenizer pour ne pas lancer ONNX natif pendant le prerender.
 Le build supprime les appels de télémétrie et utilise un identifiant de version fixe.
 Il garde les avertissements Svelte/Sass historiques visibles dans son journal.

@@ -31,7 +31,7 @@
 
 	import { onMount, tick } from 'svelte';
 	import classNames from 'classnames';
-	import { base } from '$app/paths';
+	import { asset } from '$app/paths';
 	import * as ort from 'onnxruntime-web/wasm';
 
 	import { adjustTemperature, runModel } from '~/utils/data';
@@ -43,7 +43,7 @@
 	import QKV from '~/components/QKV.svelte';
 	import Textbook from '~/components/textbook/Textbook.svelte';
 
-	ort.env.wasm.wasmPaths = `${base}/runtime/`;
+	ort.env.wasm.wasmPaths = asset('runtime/');
 	ort.env.wasm.numThreads = 1;
 	ort.env.logLevel = 'error';
 
@@ -113,12 +113,12 @@
 	async function readManifest() {
 		readingManifest = true;
 		try {
-			const localURL = new URL(`${base}/model-local-manifest.json`, window.location.href);
+			const localURL = new URL(asset('model-local-manifest.json'), window.location.href);
 			const signal = AbortSignal.any([metadataController.signal, AbortSignal.timeout(15_000)]);
 			let response = await fetch(localURL, { signal, cache: 'no-store' });
 			let manifestURL = localURL;
 			if (response.status === 404) {
-				manifestURL = new URL(`${base}/model-manifest.json`, window.location.href);
+				manifestURL = new URL(asset('model-manifest.json'), window.location.href);
 				response = await fetch(manifestURL, { signal, cache: 'no-store' });
 			}
 			if (!response.ok) throw new Error(`Manifeste des poids : HTTP ${response.status}`);
@@ -149,9 +149,9 @@
 			const { AutoTokenizer } = await import('@xenova/transformers/src/tokenizers.js');
 			const { env } = await import('@xenova/transformers/src/env.js');
 			env.allowRemoteModels = false;
-			env.localModelPath = `${base}/`;
+			env.localModelPath = asset('');
 			env.useBrowserCache = false;
-			env.backends.onnx.wasm.wasmPaths = `${base}/runtime/`;
+			env.backends.onnx.wasm.wasmPaths = asset('runtime/');
 			if (!tokenizer) tokenizer = await AutoTokenizer.from_pretrained('tokenizer', { local_files_only: true });
 			stage = 'Téléchargement des poids';
 			let weights: Uint8Array | undefined = await fetchVerifiedChunks(manifest, {
@@ -274,7 +274,7 @@
 			<p class="playlab-eyebrow">PLAYLAB42 · ORIGINAL-GPT2 · 124 MILLIONS DE PARAMÈTRES</p>
 			<h1 id="fork-title">À l’intérieur d’un vrai Transformer</h1>
 		</div>
-		<a href={base + '/credits.html'} target="_blank" rel="noreferrer">Source, licences et crédits ↗</a>
+		<a href={asset('credits.html')} target="_blank" rel="noreferrer">Source, licences et crédits ↗</a>
 		{#if active}
 			<button class="playlab-secondary" bind:this={hideInfoButton} on:click={toggleInformation}
 				aria-controls="lab-information" aria-expanded="true">Masquer les informations</button>
